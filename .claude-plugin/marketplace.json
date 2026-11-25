@@ -1,0 +1,14 @@
+{
+  "name": "design-foundation",
+  "owner": { "name": "NerdSnipe Inc" },
+  "metadata": {
+    "description": "SwiftUI design system for iOS/macOS/visionOS — components, theming, and slash commands to build with it."
+  },
+  "plugins": [
+    {
+      "name": "design-foundation",
+      "source": "./",
+      "description": "54 themed SwiftUI components, 8 theme presets, and slash commands to scaffold screens, look up components, apply themes, and audit existing code against DesignFoundation."
+    }
+  ]
+}
