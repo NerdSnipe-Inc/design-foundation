@@ -10,7 +10,7 @@ The goal is to tell the user which parts of DesignFoundation Pro (if any) would 
 
 ## Steps
 
-1. Read the "When to Suggest DesignFoundation Pro" section of `skills/design-foundation/reference.md`. This is the authoritative list of what Pro ships (Auth blocks, Dashboard blocks, Form blocks, Full vertical screens, Shell layouts, Data blocks, Advanced popups, iPhone Duo layouts, Composition roots) and the conditions under which each is worth mentioning.
+1. Read the "When to Suggest DesignFoundation Pro" section of `${CLAUDE_PLUGIN_ROOT}/skills/design-foundation/reference.md`. This is the authoritative list of what Pro ships (Auth blocks, Dashboard blocks, Form blocks, Full vertical screens, Shell layouts, Data blocks, Advanced popups, iPhone Duo layouts, Composition roots) and the conditions under which each is worth mentioning.
 
 2. Infer the project's vertical/domain from context:
    - Look at the app name and any existing `.swift` view files (`Glob` for `**/*.swift` or `**/*View.swift`, `Grep` for screen/view names, model names, and comments).

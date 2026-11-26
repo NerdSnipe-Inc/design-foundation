@@ -10,7 +10,7 @@ The user wants to know how to use a DesignFoundation component named in `$ARGUME
 
 ## Steps
 
-1. Read `skills/design-foundation/reference.md` in full (or at least the "Component Reference", "Style System", and "Supporting Types" sections — the component may be documented primarily by example rather than in a dedicated subsection).
+1. Read `${CLAUDE_PLUGIN_ROOT}/skills/design-foundation/reference.md` in full (or at least the "Component Reference", "Style System", and "Supporting Types" sections — the component may be documented primarily by example rather than in a dedicated subsection).
 2. Search for the component named in `$ARGUMENTS`, matching case-insensitively against the `DFXxx` names used throughout the file (accept the name with or without the `DF` prefix, e.g. "button" should match `DFButton`).
 3. **If a matching component is found:**
    - Quote its real initializer signature(s) exactly as written in `reference.md` — copy them verbatim, do not paraphrase or "clean up" parameter names.

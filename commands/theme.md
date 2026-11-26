@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 The user wants to explore or apply a DesignFoundation theme preset. The preset name (if any) is in `$ARGUMENTS`.
 
-Read `skills/design-foundation/reference.md`'s "Theming" section before doing anything else — it has the preset list, the exact modifiers (`.dfThemePreset(_:)`, `.dfTheme(_:)`), and the "Build a theme from tokens" example. Use that text verbatim for any code you write or quote; do not recall SwiftUI theming APIs from memory.
+Read `${CLAUDE_PLUGIN_ROOT}/skills/design-foundation/reference.md`'s "Theming" section before doing anything else — it has the preset list, the exact modifiers (`.dfThemePreset(_:)`, `.dfTheme(_:)`), and the "Build a theme from tokens" example. Use that text verbatim for any code you write or quote; do not recall SwiftUI theming APIs from memory.
 
 ## Case 1: `$ARGUMENTS` is empty
 
