@@ -22,6 +22,12 @@ on:
       - "docs/wiki/**"
       - "wiki/**"
       - ".github/workflows/doc-snippets.yml"
+      - "skills/**"
+      - "commands/**"
+      - "agents/**"
+      - ".claude-plugin/**"
+      - "scripts/generate_plugin_skill.py"
+      - "scripts/test_generate_plugin_skill.py"
 
 jobs:
   doc-snippets:
@@ -51,3 +57,14 @@ jobs:
             docs/index.html docs/pro/index.html docs/integration/index.html \
             docs/foundation-way/index.html docs/use-cases/index.html docs/theme-presets/index.html \
             'docs/wiki/*.md' 'wiki/*.md'
+
+  plugin-skill-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Plugin skill reference tests pass
+        run: python3 scripts/test_generate_plugin_skill.py
+
+      - name: Plugin skill reference matches AGENTS.md
+        run: python3 scripts/generate_plugin_skill.py --check
