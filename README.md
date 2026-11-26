@@ -62,6 +62,19 @@ targets: [
 
 Then `import DesignFoundation`. The package is named `design-foundation` (the repo name) and the library product is `DesignFoundation`, so use the `.product(name:package:)` form; the bare `"DesignFoundation"` shorthand doesn't resolve against the GitHub URL.
 
+## Claude Code Plugin
+
+Install the AI-agent knowledge and slash commands directly:
+
+```
+/plugin marketplace add NerdSnipe-Inc/design-foundation
+/plugin install design-foundation
+```
+
+Gives you `/design-foundation:component`, `/design-foundation:theme`, `/design-foundation:new-screen`, `/design-foundation:audit`, and `/design-foundation:pro`.
+
+**Claude Desktop / claude.ai:** run `python3 scripts/build_desktop_skill_zip.py` and upload the resulting zip under Settings → Capabilities → Skills.
+
 ---
 
 ## Quick Start
