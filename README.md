@@ -67,6 +67,12 @@ Then `import DesignFoundation`. The package is named `design-foundation` (the re
 Install the AI-agent knowledge and slash commands directly:
 
 ```
+/plugin install design-foundation --marketplace NerdSnipe-Inc/design-foundation
+```
+
+Or in two steps:
+
+```
 /plugin marketplace add NerdSnipe-Inc/design-foundation
 /plugin install design-foundation
 ```
