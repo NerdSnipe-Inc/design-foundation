@@ -1,6 +1,6 @@
 # DesignFoundation — AI Agent Instructions
 
-> This file mirrors the verified API reference in `CLAUDE.md` (written for **DesignFoundation 1.8.0**; iOS 18+ / macOS 15+ / visionOS 2+, Swift 6 tools) — kept in sync by hand, checked by CI (`.github/workflows/doc-snippets.yml` compiles every snippet in this file, `CLAUDE.md`, and `.cursor/rules/design-foundation.mdc`). If you edit a signature here, update those two files as well.
+> This file mirrors the verified API reference in `CLAUDE.md` (written for **DesignFoundation 1.9.0**; iOS 18+ / macOS 15+ / visionOS 2+, Swift 6 tools) — kept in sync by hand, checked by CI (`.github/workflows/doc-snippets.yml` compiles every snippet in this file, `CLAUDE.md`, and `.cursor/rules/design-foundation.mdc`). If you edit a signature here, update those two files as well.
 
 ## The Rule
 

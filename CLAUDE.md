@@ -1,6 +1,6 @@
 # DesignFoundation — AI Agent Instructions
 
-> **Canonical source.** This file is the verified source of truth for DesignFoundation's public API (written for **DesignFoundation 1.8.0**; requires iOS 18+ / macOS 15+ / visionOS 2+, Swift 6 tools). `AGENTS.md` and `.cursor/rules/design-foundation.mdc` must describe the same API surface as this file — if you change a signature here, update those two as well. All three are compile-checked in CI (see `.github/workflows/doc-snippets.yml`); a snippet that doesn't compile fails the build.
+> **Canonical source.** This file is the verified source of truth for DesignFoundation's public API (written for **DesignFoundation 1.9.0**; requires iOS 18+ / macOS 15+ / visionOS 2+, Swift 6 tools). `AGENTS.md` and `.cursor/rules/design-foundation.mdc` must describe the same API surface as this file — if you change a signature here, update those two as well. All three are compile-checked in CI (see `.github/workflows/doc-snippets.yml`); a snippet that doesn't compile fails the build.
 
 ## Project management: use the GitHub Projects roadmap board
 

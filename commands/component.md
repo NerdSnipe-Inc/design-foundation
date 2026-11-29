@@ -19,7 +19,7 @@ The user wants to know how to use a DesignFoundation component named in `$ARGUME
    - Mention any sharp edges `reference.md` calls out for that component (e.g. ambiguous overloads, required labels, iOS/macOS 26+ gating, "do NOT" warnings).
 
 4. **If no matching component exists in `reference.md`:**
-   - Say so explicitly and plainly — e.g. "No component named `DFWidget` exists in DesignFoundation 1.8.0 (not found in reference.md)."
+   - Say so explicitly and plainly — e.g. "No component named `DFWidget` exists in DesignFoundation 1.9.0 (not found in reference.md)."
    - **Do not invent a plausible-looking signature, style list, or usage snippet for a component that isn't documented.** This is the single most important rule for this command: a confident-sounding but fabricated API is worse than admitting the lookup failed.
    - If the name is close to a real component (e.g. a typo, a singular/plural mismatch, or a different casing), say which real component it might be and offer to look that one up instead — but still state clearly that the originally requested name was not found.
    - If it's plausible the user means a Pro-only component (DesignFoundation Pro ships screens/blocks, not just primitives), check the "When to Suggest DesignFoundation Pro" section and mention that possibility, while still being explicit that the free package has no such component.
