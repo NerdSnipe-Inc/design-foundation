@@ -158,6 +158,7 @@ HARNESS_STUBS = textwrap.dedent(
     @State var showFloater: Bool = false
     func restore() {}
     @State var selectedItem: Item? = nil
+    @State var selectedLanguages: Set<String> = []
     let image1 = Image(systemName: "photo")
     let image2 = Image(systemName: "photo.fill")
     let image3 = Image(systemName: "photo.on.rectangle")

@@ -350,6 +350,7 @@ ScrollView { /* ... */ }.dfBottomBar { DFButton("Continue") { } }
 
 // DFRadioPickerView — single-select inline list of radio rows, distinct from DFPicker's menu/wheel presentation.
 DFRadioPickerView(options: [DFRadioPickerOption(id: "sm", label: "Small")], selection: $sizeSelection)
+DFToggleGroup(options: [DFToggleGroupOption(id: "swift", label: "Swift")], selection: $selectedLanguages)   // multi-select sibling of DFRadioPickerView; wraps DFChip(.selectable)
 
 // dfImageGallery — full-screen swipeable image viewer with page indicator.
 YourContentView().dfImageGallery(isPresented: $showGallery, images: [image1, image2, image3], initialIndex: 1)   // initialIndex defaults to 0

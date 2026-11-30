@@ -209,6 +209,7 @@ HomeView().dfTheme(tweaked)
 | `DFCheckbox` | `.default` |
 | `DFQuantityStepper` | `.bordered`, `.compact` |
 | `DFRadioPickerView` | Inline single-select list of radio rows |
+| `DFToggleGroup` | Multi-select row of toggle chips, wraps to multiple lines |
 | `DFFormState` + `DFValidatedTextField` | Keyed form state with `DFRequiredValidator`, `DFEmailValidator`, `DFMinLengthValidator`, `DFMaxLengthValidator`, `DFRegexValidator`, or your own `DFFieldValidator` |
 
 All text inputs share `DFValidationState` (`.none`, `.valid`, `.error(String)`) so error display looks consistent everywhere.

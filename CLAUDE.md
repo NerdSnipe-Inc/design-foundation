@@ -594,6 +594,21 @@ DFRadioPickerView(
 )
 ```
 
+### Toggle Group
+```swift
+// DFToggleGroup — a row of independent on/off toggle chips (e.g. "select any that apply"),
+// the multi-select sibling of DFRadioPickerView's single-select list. Wraps DFChip(.selectable);
+// styling comes from .dfChipStyle, not a separate DFToggleGroup style. Wraps to multiple lines
+// instead of scrolling, so every option stays visible.
+DFToggleGroup(
+    options: [
+        DFToggleGroupOption(id: "swift", label: "Swift"),
+        DFToggleGroupOption(id: "kotlin", label: "Kotlin"),
+    ],
+    selection: $selectedLanguages   // Binding<Set<String>>
+)
+```
+
 ### Image Gallery
 ```swift
 // dfImageGallery — full-screen swipeable image viewer with page indicator
