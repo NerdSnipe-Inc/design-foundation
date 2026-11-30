@@ -1,3 +1,7 @@
+// Not part of the watchOS core-subset release: this component isn't a fit for a Watch
+// screen, or depends on APIs unavailable there (menus, popovers, keyboard events, TextEditor).
+#if !os(watchOS)
+
 import SwiftUI
 
 // MARK: - Public API
@@ -216,3 +220,5 @@ private struct DFCommandPaletteOverlay: View {
         isPresented = false
     }
 }
+
+#endif

@@ -166,14 +166,14 @@ public struct DFFilledCardStyle: DFCardStyle, Sendable {
 
 // MARK: - Convenience static var for glass
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public extension DFCardStyle where Self == DFGlassCardStyle {
     static var glass: DFGlassCardStyle { DFGlassCardStyle() }
 }
 
 // MARK: - Built-in: Glass (iOS/macOS 26+) — Stub for Task 6
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public struct DFGlassCardStyle: DFCardStyle, Sendable {
     public init() {}
 

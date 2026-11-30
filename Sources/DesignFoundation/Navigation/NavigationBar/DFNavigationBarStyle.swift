@@ -1,5 +1,8 @@
 import SwiftUI
 
+// Not part of the watchOS core-subset release — see DFNavigationBar.swift.
+#if !os(watchOS)
+
 // MARK: - Display mode
 
 /// Controls whether the navigation bar uses a large title, inline title, or system default.
@@ -107,14 +110,14 @@ public struct DFTransparentNavigationBarStyle: DFNavigationBarStyle, Sendable {
 
 // MARK: - Convenience static var for glass
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public extension DFNavigationBarStyle where Self == DFGlassNavigationBarStyle {
     static var glass: DFGlassNavigationBarStyle { DFGlassNavigationBarStyle() }
 }
 
 // MARK: - Built-in: Glass (iOS/macOS 26+)
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public struct DFGlassNavigationBarStyle: DFNavigationBarStyle, Sendable {
     public init() {}
 
@@ -133,3 +136,5 @@ public struct DFGlassNavigationBarStyle: DFNavigationBarStyle, Sendable {
         #endif
     }
 }
+
+#endif

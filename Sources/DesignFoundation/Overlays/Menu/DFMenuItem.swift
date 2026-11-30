@@ -1,3 +1,7 @@
+// Not part of the watchOS core-subset release: this component isn't a fit for a Watch
+// screen, or depends on APIs unavailable there (menus, popovers, keyboard events, TextEditor).
+#if !os(watchOS)
+
 import SwiftUI
 
 // MARK: - Role
@@ -141,3 +145,5 @@ public enum DFMenuLogic {
         item.role == .destructive ? "Destructive action" : ""
     }
 }
+
+#endif

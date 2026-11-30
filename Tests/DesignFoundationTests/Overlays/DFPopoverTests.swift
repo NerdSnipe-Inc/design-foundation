@@ -1,3 +1,7 @@
+// The component under test isn't part of the watchOS core-subset release — see the
+// matching Sources file for why.
+#if !os(watchOS)
+
 import Testing
 import SwiftUI
 @testable import DesignFoundation
@@ -41,8 +45,10 @@ struct DFPopoverStyleTests {
 struct DFGlassPopoverStyleTests {
     @Test("glass style is instantiatable")
     func glassInstantiates() {
-        if #available(iOS 26, macOS 26, *) {
+        if #available(iOS 26, macOS 26, watchOS 26, *) {
             let _ = DFGlassPopoverStyle()
         }
     }
 }
+
+#endif

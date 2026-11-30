@@ -1,3 +1,7 @@
+// Not part of the watchOS core-subset release: .menu (the default style) and .segmented
+// are both unavailable on watchOS, so DFPicker can't even be constructed there.
+#if !os(watchOS)
+
 #if DEBUG
 import SwiftUI
 
@@ -62,4 +66,6 @@ private struct DFPickerOptionsInitPreview: View {
     .dfPickerStyle(.wheel)
 }
 #endif
+#endif
+
 #endif

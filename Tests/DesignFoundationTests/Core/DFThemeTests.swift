@@ -223,7 +223,7 @@ struct DFGlassStyleMaterialResolutionTests {
     /// without a fatal error — i.e. the `if theme.materials.preferLiquidGlass` branch inside
     /// DFGlassCardStyle is exercised both ways.
     @Test("preferLiquidGlass = true routes DFCardStyleConfiguration through the glass-material branch")
-    @available(iOS 26, macOS 26, *)
+    @available(iOS 26, macOS 26, watchOS 26, *)
     func preferLiquidGlassTrueUsesGlassBranch() {
         var theme = DFTheme.default
         theme.materials.preferLiquidGlass = true
@@ -239,7 +239,7 @@ struct DFGlassStyleMaterialResolutionTests {
     }
 
     @Test("preferLiquidGlass = false routes DFCardStyleConfiguration through the color-token fallback branch")
-    @available(iOS 26, macOS 26, *)
+    @available(iOS 26, macOS 26, watchOS 26, *)
     func preferLiquidGlassFalseUsesColorFallbackBranch() {
         var theme = DFTheme.default
         theme.materials.preferLiquidGlass = false

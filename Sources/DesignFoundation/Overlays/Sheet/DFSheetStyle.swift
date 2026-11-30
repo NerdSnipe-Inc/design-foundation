@@ -91,14 +91,14 @@ public struct DFCompactSheetStyle: DFSheetStyle, Sendable {
 
 // MARK: - Convenience static var for glass
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public extension DFSheetStyle where Self == DFGlassSheetStyle {
     static var glass: DFGlassSheetStyle { DFGlassSheetStyle() }
 }
 
 // MARK: - Built-in: Glass (iOS/macOS 26+) — Stub for Task 6
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public struct DFGlassSheetStyle: DFSheetStyle, Sendable {
     public init() {}
 

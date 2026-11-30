@@ -8,7 +8,7 @@ import UIKit
 /// Injected into the SwiftUI environment alongside DFTheme.
 /// Resolved once at injection time — not re-computed per render.
 public struct DFPlatformContext: Sendable {
-    #if canImport(UIKit)
+    #if canImport(UIKit) && !os(watchOS)
     public let idiom: UIUserInterfaceIdiom
     #else
     public let idiom: Int // Fallback for platforms without UIKit
@@ -21,7 +21,7 @@ public struct DFPlatformContext: Sendable {
     /// vertical bars. Mirrors SwiftUI's `EnvironmentValues.toolbarVerticalEdge`.
     public let toolbarVerticalEdge: HorizontalEdge?
 
-    #if canImport(UIKit)
+    #if canImport(UIKit) && !os(watchOS)
     public init(
         idiom: UIUserInterfaceIdiom,
         horizontalSizeClass: UserInterfaceSizeClass,
@@ -69,7 +69,7 @@ public struct DFPlatformContext: Sendable {
         let idiom = 5 as Int // mac idiom value
         #endif
         #else
-        #if canImport(UIKit)
+        #if canImport(UIKit) && !os(watchOS)
         let idiom = UIUserInterfaceIdiom.unspecified
         #else
         let idiom = 0 as Int // unspecified fallback
@@ -77,7 +77,7 @@ public struct DFPlatformContext: Sendable {
         #endif
 
         let isGlass: Bool
-        if #available(iOS 26, macOS 26, *) {
+        if #available(iOS 26, macOS 26, watchOS 26, *) {
             isGlass = true
         } else {
             isGlass = false
@@ -106,7 +106,7 @@ private struct DFPlatformContextKey: EnvironmentKey {
         let idiom = 5 as Int  // mac idiom raw value
         #endif
         #else
-        #if canImport(UIKit)
+        #if canImport(UIKit) && !os(watchOS)
         let idiom = UIUserInterfaceIdiom.unspecified
         #else
         let idiom = 0 as Int
@@ -117,7 +117,7 @@ private struct DFPlatformContextKey: EnvironmentKey {
             idiom: idiom,
             horizontalSizeClass: .regular,
             isLiquidGlassAvailable: {
-                if #available(iOS 26, macOS 26, *) { return true } else { return false }
+                if #available(iOS 26, macOS 26, watchOS 26, *) { return true } else { return false }
             }()
         )
     }()

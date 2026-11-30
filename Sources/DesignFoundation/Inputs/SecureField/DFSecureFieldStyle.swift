@@ -226,14 +226,14 @@ public struct DFFilledSecureFieldStyle: DFSecureFieldStyle, Sendable {
 
 // MARK: - Convenience static var for glass
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public extension DFSecureFieldStyle where Self == DFGlassSecureFieldStyle {
     static var glass: DFGlassSecureFieldStyle { DFGlassSecureFieldStyle() }
 }
 
 // MARK: - Built-in: Glass (iOS/macOS 26+)
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public struct DFGlassSecureFieldStyle: DFSecureFieldStyle, Sendable {
     public init() {}
 

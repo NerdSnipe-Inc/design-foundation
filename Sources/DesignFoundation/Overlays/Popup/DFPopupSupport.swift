@@ -461,7 +461,7 @@ struct DFPopupChrome: View {
         #if compiler(>=6.2) && !os(visionOS)
         // Liquid Glass needs the iOS/macOS 26 SDK (Xcode 26+). Older toolchains can't compile
         // `Glass`/`glassEffect`, so they always take the material fill path below.
-        if appearance.usesGlass, #available(iOS 26, macOS 26, *) {
+        if appearance.usesGlass, #available(iOS 26, macOS 26, watchOS 26, *) {
             // An even surface tint under the glass keeps busy content behind the popup from
             // showing through as blobs, so labels always sit on a calm ground.
             ZStack {

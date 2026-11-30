@@ -155,14 +155,14 @@ public struct DFLabeledSliderStyle: DFSliderStyle, Sendable {
 
 // MARK: - Convenience static var for glass
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public extension DFSliderStyle where Self == DFGlassSliderStyle {
     static var glass: DFGlassSliderStyle { DFGlassSliderStyle() }
 }
 
 // MARK: - Built-in: Glass (iOS/macOS 26+)
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public struct DFGlassSliderStyle: DFSliderStyle, Sendable {
     public init() {}
 

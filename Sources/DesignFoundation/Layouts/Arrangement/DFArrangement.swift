@@ -44,7 +44,7 @@ public struct DFArrangement<Primary: View, Secondary: View>: View {
     }
 
     public var body: some View {
-        #if compiler(>=6.4) && canImport(SwiftUI, _version: 8.1) && !targetEnvironment(macCatalyst)
+        #if compiler(>=6.4) && canImport(SwiftUI, _version: 8.1) && !targetEnvironment(macCatalyst) && !os(watchOS)
         if #available(iOS 27.1, macOS 27.1, visionOS 27.1, *) {
             DFNativeArrangement(kind: kind, primary: primary, secondary: secondary)
         } else {
@@ -115,7 +115,7 @@ struct DFStackArrangement<Primary: View, Secondary: View>: View {
 
 // MARK: - Native (iPhone Duo SDK)
 
-#if compiler(>=6.4) && canImport(SwiftUI, _version: 8.1) && !targetEnvironment(macCatalyst)
+#if compiler(>=6.4) && canImport(SwiftUI, _version: 8.1) && !targetEnvironment(macCatalyst) && !os(watchOS)
 @available(iOS 27.1, macOS 27.1, visionOS 27.1, *)
 struct DFNativeArrangement<Primary: View, Secondary: View>: View {
     let kind: DFArrangementKind

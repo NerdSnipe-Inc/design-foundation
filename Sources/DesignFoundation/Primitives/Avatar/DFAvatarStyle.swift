@@ -183,14 +183,14 @@ public struct DFRingAvatarStyle: DFAvatarStyle, Sendable {
 
 // MARK: - Convenience static var for glass
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public extension DFAvatarStyle where Self == DFGlassAvatarStyle {
     static var glass: DFGlassAvatarStyle { DFGlassAvatarStyle() }
 }
 
 // MARK: - Built-in: Glass (iOS/macOS 26+)
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public struct DFGlassAvatarStyle: DFAvatarStyle, Sendable {
     public init() {}
 

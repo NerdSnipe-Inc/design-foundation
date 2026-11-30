@@ -69,7 +69,7 @@ public struct DFStandardModalStyle: DFModalStyle, Sendable {
 
 // MARK: - Built-in: Glass (iOS/macOS 26+) — Stub for Task 6
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public struct DFGlassModalStyle: DFModalStyle, Sendable {
     public init() {}
 

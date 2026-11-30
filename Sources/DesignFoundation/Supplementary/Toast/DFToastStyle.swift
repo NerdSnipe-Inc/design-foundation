@@ -159,7 +159,7 @@ public extension DFToastStyle where Self == DFBannerToastStyle {
 public extension DFToastStyle where Self == DFCompactToastStyle {
     static var compact: DFCompactToastStyle { DFCompactToastStyle() }
 }
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public extension DFToastStyle where Self == DFGlassToastStyle {
     static var glass: DFGlassToastStyle { DFGlassToastStyle() }
 }
@@ -208,7 +208,7 @@ public struct DFFrostedToastStyle: DFToastStyle, Sendable {
 
 /// Liquid Glass capsule tinted with the severity color. Falls back to frosted when
 /// `theme.materials.preferLiquidGlass` is false.
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public struct DFGlassToastStyle: DFToastStyle, Sendable {
     public init() {}
     public func makeBody(configuration: DFToastStyleConfiguration) -> some View {

@@ -10,13 +10,14 @@ A SwiftUI design system I built because every new project I started, I was rebui
 ![iOS 18+](https://img.shields.io/badge/iOS-18%2B-blue?logo=apple)
 ![macOS 15+](https://img.shields.io/badge/macOS-15%2B-blue?logo=apple)
 ![visionOS 2+](https://img.shields.io/badge/visionOS-2%2B-blue?logo=apple)
+![watchOS 11+](https://img.shields.io/badge/watchOS-11%2B-blue?logo=apple)
 [![MIT License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 ![SPM](https://img.shields.io/badge/SPM-compatible-brightgreen)
 [![Roadmap](https://img.shields.io/badge/roadmap-GitHub%20Projects-blue)](https://github.com/orgs/NerdSnipe-Inc/projects/1)
 
 ---
 
-DesignFoundation gives you a token-based theming engine and 54 SwiftUI components that all read from the same theme. Set the theme once at the app root, every component underneath updates. That's the whole idea.
+DesignFoundation gives you a token-based theming engine and 56 SwiftUI components that all read from the same theme. Set the theme once at the app root, every component underneath updates. That's the whole idea.
 
 8 theme presets (16 light/dark themes). A style protocol for every styleable component, including Liquid Glass styles for iOS/macOS 26+. One popup engine that powers toasts, floaters, centered cards and bottom sheets. Swift 6 strict concurrency safe.
 
@@ -34,9 +35,10 @@ DesignFoundation gives you a token-based theming engine and 54 SwiftUI component
 
 ## Requirements
 
-- iOS 18+, macOS 15+, visionOS 2+
-- Xcode 26+ (Swift tools 6.0; deploys to iOS 18+, macOS 15+, visionOS 2+)
-- Liquid Glass (`.glass`) styles only take effect on iOS/macOS 26+. Everything else works on the minimums above.
+- iOS 18+, macOS 15+, visionOS 2+, watchOS 11+ (core subset — see below)
+- Xcode 26+ (Swift tools 6.0; deploys to iOS 18+, macOS 15+, visionOS 2+, watchOS 11+)
+- Liquid Glass (`.glass`) styles only take effect on iOS/macOS/watchOS 26+. Everything else works on the minimums above.
+- **watchOS** ships `DFButton`, `DFText`, `DFIcon`, `DFDivider`, `DFCard`, `DFList`/`DFListRow`, `DFBadge`, `DFAvatar`, `DFChip`, `DFToggle`, `DFCheckbox`, `DFSlider`, `DFProgressBar`, `DFSkeleton` and the shared theming engine — verified with the full test suite passing on the watchOS simulator. Components shaped around a bigger screen or desktop-only APIs (`DFPicker`, `DFDatePicker`, `DFTextArea`, `DFNavigationBar`, `DFMenu`, `DFCommandPalette`, `DFPopover`, `DFDataGrid`) aren't available there.
 
 ## Installation
 

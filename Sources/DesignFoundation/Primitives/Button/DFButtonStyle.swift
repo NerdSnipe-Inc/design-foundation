@@ -205,14 +205,14 @@ public struct DFTintedButtonStyle: DFButtonStyle, Sendable {
 
 // MARK: - Convenience static var for glass
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public extension DFButtonStyle where Self == DFGlassButtonStyle {
     static var glass: DFGlassButtonStyle { DFGlassButtonStyle() }
 }
 
 // MARK: - Built-in: Glass (iOS/macOS 26+)
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public struct DFGlassButtonStyle: DFButtonStyle, Sendable {
     public init() {}
 

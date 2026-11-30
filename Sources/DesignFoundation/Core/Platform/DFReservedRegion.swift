@@ -136,7 +136,7 @@ public struct DFReservedRegionReader<Content: View>: View {
 
 enum DFReservedRegionSource {
     static func regions(in proxy: GeometryProxy) -> DFReservedRegions {
-        #if compiler(>=6.4) && canImport(SwiftUI, _version: 8.1) && !targetEnvironment(macCatalyst)
+        #if compiler(>=6.4) && canImport(SwiftUI, _version: 8.1) && !targetEnvironment(macCatalyst) && !os(watchOS)
         if #available(iOS 27.1, macOS 27.1, visionOS 27.1, *) {
             var found: [DFReservedRegion] = []
             for (kind, mapped) in [(ReservedRegion.Kind.division, DFReservedRegionKind.division),

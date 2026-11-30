@@ -293,14 +293,14 @@ public struct DFUnderlinedOTPFieldStyle: DFOTPFieldStyle, Sendable {
 
 // MARK: - Built-in: Glass (iOS/macOS 26+)
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public extension DFOTPFieldStyle where Self == DFGlassOTPFieldStyle {
     static var glass: DFGlassOTPFieldStyle { DFGlassOTPFieldStyle() }
 }
 
 /// Liquid Glass cells. Falls back to the outlined color-token look when `theme.materials.preferLiquidGlass`
 /// is false. Only compiled with the Xcode 26 toolchain (Swift 6.2+).
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public struct DFGlassOTPFieldStyle: DFOTPFieldStyle, Sendable {
     public init() {}
 
@@ -339,7 +339,7 @@ public struct DFGlassOTPFieldStyle: DFOTPFieldStyle, Sendable {
 
 /// The translucent cell background of `DFGlassOTPFieldStyle`. SwiftUI's `glassEffect` needs the iOS/macOS 26 SDK and does
 /// not exist on visionOS, so other toolchains and visionOS fill with the surface color instead.
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 private struct DFOTPGlassCellBackground<S: InsettableShape>: View {
     let shape: S
     let fallback: Color

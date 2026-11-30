@@ -140,7 +140,7 @@ public struct DFCheckboxToggleStyle: DFToggleStyle, Sendable {
 
 // MARK: - Convenience static var for glass
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public extension DFToggleStyle where Self == DFGlassToggleStyle {
     static var glass: DFGlassToggleStyle { DFGlassToggleStyle() }
 }
@@ -149,7 +149,7 @@ public extension DFToggleStyle where Self == DFGlassToggleStyle {
 // Note: switch variant uses native Toggle which automatically receives Liquid Glass treatment
 // on iOS 26; this style adds glass background to a custom checkbox rendering.
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public struct DFGlassToggleStyle: DFToggleStyle, Sendable {
     public init() {}
 

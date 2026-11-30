@@ -85,7 +85,7 @@ struct DFSearchFieldBuiltinStyleTests {
         let _: DFFilledSearchFieldStyle = .filled
     }
 
-    @available(iOS 26, macOS 26, *)
+    @available(iOS 26, macOS 26, watchOS 26, *)
     @Test("glass search style is instantiatable")
     func glassInstantiates() {
         let _ = DFGlassSearchFieldStyle()

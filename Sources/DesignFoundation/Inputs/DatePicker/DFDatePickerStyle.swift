@@ -1,5 +1,8 @@
 import SwiftUI
 
+// Not part of the watchOS core-subset release — see DFDatePicker.swift.
+#if !os(watchOS)
+
 // MARK: - Configuration
 
 /// Passed to every DFDatePickerStyle.makeBody.
@@ -142,14 +145,14 @@ public struct DFWheelDatePickerStyle: DFDatePickerStyle, Sendable {
 
 // MARK: - Convenience static var for glass
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public extension DFDatePickerStyle where Self == DFGlassDatePickerStyle {
     static var glass: DFGlassDatePickerStyle { DFGlassDatePickerStyle() }
 }
 
 // MARK: - Built-in: Glass (iOS/macOS 26+)
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public struct DFGlassDatePickerStyle: DFDatePickerStyle, Sendable {
     public init() {}
 
@@ -176,3 +179,5 @@ public struct DFGlassDatePickerStyle: DFDatePickerStyle, Sendable {
             .opacity(configuration.isDisabled ? 0.5 : 1.0)
     }
 }
+
+#endif

@@ -20,7 +20,7 @@ struct DFPopupBuiltInStyleTests {
             make(.inverse, kind: kind)
             make(.outlined, kind: kind)
             make(.tinted(.info), kind: kind)
-            if #available(iOS 26, macOS 26, *) { make(.glass, kind: kind) }
+            if #available(iOS 26, macOS 26, watchOS 26, *) { make(.glass, kind: kind) }
         }
     }
 

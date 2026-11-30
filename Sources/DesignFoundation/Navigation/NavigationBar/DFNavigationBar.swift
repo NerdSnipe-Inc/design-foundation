@@ -1,5 +1,9 @@
 import SwiftUI
 
+// Not part of the watchOS core-subset release: watchOS's SwiftUI has no .navigation toolbar
+// placement or large/inline title display modes, and watch apps don't use this bar shape.
+#if !os(watchOS)
+
 // MARK: - Private modifier
 
 private struct DFNavigationBarModifier<Leading: View, Trailing: View>: ViewModifier {
@@ -97,3 +101,5 @@ public extension View {
         ))
     }
 }
+
+#endif

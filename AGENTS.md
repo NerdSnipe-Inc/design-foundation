@@ -1,6 +1,8 @@
 # DesignFoundation — AI Agent Instructions
 
-> This file mirrors the verified API reference in `CLAUDE.md` (written for **DesignFoundation 1.9.0**; iOS 18+ / macOS 15+ / visionOS 2+, Swift 6 tools) — kept in sync by hand, checked by CI (`.github/workflows/doc-snippets.yml` compiles every snippet in this file, `CLAUDE.md`, and `.cursor/rules/design-foundation.mdc`). If you edit a signature here, update those two files as well.
+> This file mirrors the verified API reference in `CLAUDE.md` (written for **DesignFoundation 1.9.0**; iOS 18+ / macOS 15+ / visionOS 2+ / watchOS 11+ (core subset), Swift 6 tools) — kept in sync by hand, checked by CI (`.github/workflows/doc-snippets.yml` compiles every snippet in this file, `CLAUDE.md`, and `.cursor/rules/design-foundation.mdc`). If you edit a signature here, update those two files as well.
+
+watchOS ships a core subset only: `DFButton`, `DFText`, `DFIcon`, `DFDivider`, `DFCard`, `DFList`/`DFListRow`, `DFBadge`, `DFAvatar`, `DFChip`, `DFToggle`, `DFCheckbox`, `DFSlider`, `DFProgressBar`, `DFSkeleton`, plus shared theme/platform infra. `DFPicker`, `DFDatePicker`, `DFTextArea`, `DFNavigationBar`, `DFMenu`, `DFCommandPalette`, `DFPopover`, `DFDataGrid` are compiled out there (`#if !os(watchOS)`).
 
 ## The Rule
 

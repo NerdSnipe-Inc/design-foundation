@@ -225,7 +225,7 @@ public struct DFFilledSearchFieldStyle: DFSearchFieldStyle, Sendable {
 
 // MARK: - Convenience static var for glass
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public extension DFSearchFieldStyle where Self == DFGlassSearchFieldStyle {
     static var glass: DFGlassSearchFieldStyle { DFGlassSearchFieldStyle() }
 }
@@ -235,7 +235,7 @@ public extension DFSearchFieldStyle where Self == DFGlassSearchFieldStyle {
 /// Translucent material surface. When `theme.materials.preferLiquidGlass` is false it falls back to the
 /// opaque `theme.colors.surface` appearance. Uses only `Material` (no iOS/macOS 26 SDK symbols), exactly
 /// like `DFGlassTextFieldStyle`, so it compiles on every supported toolchain.
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public struct DFGlassSearchFieldStyle: DFSearchFieldStyle, Sendable {
     public init() {}
 

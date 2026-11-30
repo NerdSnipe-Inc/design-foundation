@@ -212,14 +212,14 @@ public struct DFFilledTextFieldStyle: DFTextFieldStyle, Sendable {
 
 // MARK: - Convenience static var for glass
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public extension DFTextFieldStyle where Self == DFGlassTextFieldStyle {
     static var glass: DFGlassTextFieldStyle { DFGlassTextFieldStyle() }
 }
 
 // MARK: - Built-in: Glass (iOS/macOS 26+)
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public struct DFGlassTextFieldStyle: DFTextFieldStyle, Sendable {
     public init() {}
 

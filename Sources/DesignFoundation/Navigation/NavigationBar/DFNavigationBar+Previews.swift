@@ -1,5 +1,8 @@
 import SwiftUI
 
+// Not part of the watchOS core-subset release — see DFNavigationBar.swift.
+#if !os(watchOS)
+
 #Preview("DFNavigationBar — Standard") {
     NavigationStack {
         List(1...20, id: \.self) { i in
@@ -26,7 +29,7 @@ import SwiftUI
 }
 
 #Preview("DFNavigationBar — Glass (iOS 26+)") {
-    if #available(iOS 26, macOS 26, visionOS 26, *) {
+    if #available(iOS 26, macOS 26, visionOS 26, watchOS 26, *) {
         NavigationStack {
             ZStack {
                 LinearGradient(
@@ -49,3 +52,5 @@ import SwiftUI
         Text("Requires iOS 26+")
     }
 }
+
+#endif

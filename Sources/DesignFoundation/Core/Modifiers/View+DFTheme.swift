@@ -30,7 +30,7 @@ private struct DFThemeModifier: ViewModifier {
     func body(content: Content) -> some View {
         let sizeClass = horizontalSizeClass ?? .regular
         let isGlass: Bool
-        if #available(iOS 26, macOS 26, *) {
+        if #available(iOS 26, macOS 26, watchOS 26, *) {
             isGlass = true
         } else {
             isGlass = false
@@ -45,7 +45,7 @@ private struct DFThemeModifier: ViewModifier {
         let idiom = 5 as Int // mac idiom value
         #endif
         #else
-        #if canImport(UIKit)
+        #if canImport(UIKit) && !os(watchOS)
         let idiom = UIUserInterfaceIdiom.unspecified
         #else
         let idiom = 0 as Int // unspecified fallback
@@ -69,7 +69,7 @@ private struct DFThemeModifier: ViewModifier {
 /// `.dfTheme` populates, so it sees the context the theme modifier just built. A no-op everywhere else.
 private struct DFDuoPlatformModifier: ViewModifier {
     func body(content: Content) -> some View {
-        #if compiler(>=6.4) && canImport(SwiftUI, _version: 8.1) && !targetEnvironment(macCatalyst)
+        #if compiler(>=6.4) && canImport(SwiftUI, _version: 8.1) && !targetEnvironment(macCatalyst) && !os(watchOS)
         if #available(iOS 27.1, macOS 27.1, visionOS 27.1, *) {
             content.modifier(DFToolbarVerticalEdgeInjector())
         } else {
@@ -81,7 +81,7 @@ private struct DFDuoPlatformModifier: ViewModifier {
     }
 }
 
-#if compiler(>=6.4) && canImport(SwiftUI, _version: 8.1) && !targetEnvironment(macCatalyst)
+#if compiler(>=6.4) && canImport(SwiftUI, _version: 8.1) && !targetEnvironment(macCatalyst) && !os(watchOS)
 /// Copies SwiftUI's `toolbarVerticalEdge` into `DFPlatformContext` for everything below it.
 @available(iOS 27.1, macOS 27.1, visionOS 27.1, *)
 private struct DFToolbarVerticalEdgeInjector: ViewModifier {

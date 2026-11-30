@@ -65,7 +65,7 @@ struct DFCardStyleTests {
 struct DFGlassCardStyleTests {
     @Test("glass style is instantiatable")
     func glassInstantiates() {
-        if #available(iOS 26, macOS 26, *) {
+        if #available(iOS 26, macOS 26, watchOS 26, *) {
             let _ = DFGlassCardStyle()
         }
     }

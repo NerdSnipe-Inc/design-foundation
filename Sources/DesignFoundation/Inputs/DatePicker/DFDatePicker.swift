@@ -1,5 +1,9 @@
 import SwiftUI
 
+// Not part of the watchOS core-subset release: watchOS's SwiftUI lacks .compact/.graphical
+// DatePicker styles entirely, and a calendar-style picker isn't a good fit for the screen anyway.
+#if !os(watchOS)
+
 public struct DFDatePicker: View {
     private let label: String
     @Binding private var selection: Date
@@ -43,3 +47,5 @@ public struct DFDatePicker: View {
             .accessibilityLabel(label)
     }
 }
+
+#endif

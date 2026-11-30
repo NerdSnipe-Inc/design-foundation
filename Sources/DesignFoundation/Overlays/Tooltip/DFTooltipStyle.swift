@@ -93,14 +93,14 @@ public struct DFBubbleTooltipStyle: DFTooltipStyle, Sendable {
 
 // MARK: - Convenience static var for glass
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public extension DFTooltipStyle where Self == DFGlassTooltipStyle {
     static var glass: DFGlassTooltipStyle { DFGlassTooltipStyle() }
 }
 
 // MARK: - Built-in: Glass (iOS/macOS 26+)
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public struct DFGlassTooltipStyle: DFTooltipStyle, Sendable {
     public init() {}
 

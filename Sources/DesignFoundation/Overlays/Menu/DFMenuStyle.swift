@@ -1,3 +1,7 @@
+// Not part of the watchOS core-subset release: this component isn't a fit for a Watch
+// screen, or depends on APIs unavailable there (menus, popovers, keyboard events, TextEditor).
+#if !os(watchOS)
+
 import SwiftUI
 
 // MARK: - Configuration
@@ -94,7 +98,7 @@ public struct DFCompactMenuStyle: DFMenuStyle, Sendable {
 
 // MARK: - Convenience static var for glass
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public extension DFMenuStyle where Self == DFGlassMenuStyle {
     static var glass: DFGlassMenuStyle { DFGlassMenuStyle() }
 }
@@ -103,7 +107,7 @@ public extension DFMenuStyle where Self == DFGlassMenuStyle {
 
 /// Liquid Glass panel. When `theme.materials.preferLiquidGlass` is false, or when built with an
 /// SDK older than iOS/macOS 26, it falls back to the theme's elevated surface color.
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public struct DFGlassMenuStyle: DFMenuStyle, Sendable {
     public init() {}
 
@@ -129,3 +133,5 @@ public struct DFGlassMenuStyle: DFMenuStyle, Sendable {
         #endif
     }
 }
+
+#endif

@@ -1,11 +1,14 @@
 name: Build matrix
 
-# Builds the package with Xcode 26.6 for the macOS host AND for iOS and visionOS (`swift build` alone only
-# exercises macOS, so the UIKit paths would never compile), and runs the tests.
+# Builds the package with Xcode 26.6 for the macOS host AND for iOS, visionOS and watchOS (`swift build` alone
+# only exercises macOS, so the UIKit paths would never compile), and runs the tests.
 #
 # Xcode 26 is the minimum toolchain: App Store Connect has required Xcode 26 or later for uploads since
 # 2026-04-28, so every app that ships with this package already builds with it. The deployment targets stay at
-# iOS 18 / macOS 15 / visionOS 2; the iOS 26 glass styles are availability-gated.
+# iOS 18 / macOS 15 / visionOS 2 / watchOS 11; the iOS/macOS/watchOS 26 glass styles are availability-gated.
+# watchOS ships only a core primitive subset (DFButton, DFText, DFCard, DFDivider, DFIcon, DFList/DFListRow,
+# and the shared theme/token infrastructure) — anything built on a desktop/phone-shaped API (menus, popovers,
+# command palette, segmented/menu pickers, navigation bars, text editors, data grids) is compiled out there.
 #
 # This is also the guard for SDK-gated code such as the iPhone Duo support (Xcode 27.1+): those APIs are
 # wrapped in `#if compiler(>=6.4) && canImport(SwiftUI, _version: 8.1)` so they are compiled out of every
@@ -29,7 +32,7 @@ jobs:
       fail-fast: false
       matrix:
         xcode: [Xcode_26.6]
-        platform: [macOS, iOS, visionOS]
+        platform: [macOS, iOS, visionOS, watchOS]
     runs-on: macos-26
     env:
       DEVELOPER_DIR: /Applications/${{ matrix.xcode }}.app/Contents/Developer

@@ -1,3 +1,7 @@
+// Not part of the watchOS core-subset release: .menu (the default style) and .segmented
+// are both unavailable on watchOS, so DFPicker can't even be constructed there.
+#if !os(watchOS)
+
 import SwiftUI
 
 // MARK: - Configuration
@@ -121,14 +125,14 @@ public struct DFWheelPickerStyle: DFPickerStyle, Sendable {
 
 // MARK: - Convenience static var for glass
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public extension DFPickerStyle where Self == DFGlassPickerStyle {
     static var glass: DFGlassPickerStyle { DFGlassPickerStyle() }
 }
 
 // MARK: - Built-in: Glass (iOS/macOS 26+)
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public struct DFGlassPickerStyle: DFPickerStyle, Sendable {
     public init() {}
 
@@ -155,3 +159,5 @@ public struct DFGlassPickerStyle: DFPickerStyle, Sendable {
             .opacity(configuration.isDisabled ? 0.5 : 1.0)
     }
 }
+
+#endif

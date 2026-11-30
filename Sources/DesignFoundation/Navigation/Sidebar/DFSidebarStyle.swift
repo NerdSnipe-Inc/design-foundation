@@ -156,14 +156,14 @@ public struct DFPlainSidebarStyle: DFSidebarStyle, Sendable {
 
 // MARK: - Convenience static var for glass
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public extension DFSidebarStyle where Self == DFGlassSidebarStyle {
     static var glass: DFGlassSidebarStyle { DFGlassSidebarStyle() }
 }
 
 // MARK: - Built-in: Glass (iOS/macOS 26+)
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public struct DFGlassSidebarStyle: DFSidebarStyle, Sendable {
     public init() {}
 

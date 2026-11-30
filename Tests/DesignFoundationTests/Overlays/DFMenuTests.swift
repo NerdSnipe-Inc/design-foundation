@@ -1,3 +1,7 @@
+// The component under test isn't part of the watchOS core-subset release — see the
+// matching Sources file for why.
+#if !os(watchOS)
+
 import Testing
 import SwiftUI
 @testable import DesignFoundation
@@ -130,7 +134,7 @@ struct DFMenuStyleTests {
 
     @Test("glass style is instantiatable")
     func glass() {
-        if #available(iOS 26, macOS 26, *) {
+        if #available(iOS 26, macOS 26, watchOS 26, *) {
             let _ = DFGlassMenuStyle()
         }
     }
@@ -140,3 +144,5 @@ struct DFMenuStyleTests {
         #expect(DFMenuItemRole.destructive.buttonRole == .destructive)
     }
 }
+
+#endif

@@ -111,7 +111,7 @@ struct DFToastBuiltInStyleTests {
     func statics() {
         render(.default); render(.tinted); render(.filled); render(.inverse)
         render(.frosted); render(.banner); render(.compact)
-        if #available(iOS 26, macOS 26, *) { render(.glass) }
+        if #available(iOS 26, macOS 26, watchOS 26, *) { render(.glass) }
     }
 
     @Test("layouts: only banner is flush")

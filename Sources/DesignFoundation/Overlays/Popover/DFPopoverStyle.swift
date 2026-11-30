@@ -1,3 +1,7 @@
+// Not part of the watchOS core-subset release: this component isn't a fit for a Watch
+// screen, or depends on APIs unavailable there (menus, popovers, keyboard events, TextEditor).
+#if !os(watchOS)
+
 import SwiftUI
 
 // MARK: - Configuration
@@ -94,14 +98,14 @@ public struct DFCompactPopoverStyle: DFPopoverStyle, Sendable {
 
 // MARK: - Convenience static var for glass
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public extension DFPopoverStyle where Self == DFGlassPopoverStyle {
     static var glass: DFGlassPopoverStyle { DFGlassPopoverStyle() }
 }
 
 // MARK: - Built-in: Glass (iOS/macOS 26+) — Stub for Task 6
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public struct DFGlassPopoverStyle: DFPopoverStyle, Sendable {
     public init() {}
 
@@ -123,3 +127,5 @@ public struct DFGlassPopoverStyle: DFPopoverStyle, Sendable {
             }
     }
 }
+
+#endif

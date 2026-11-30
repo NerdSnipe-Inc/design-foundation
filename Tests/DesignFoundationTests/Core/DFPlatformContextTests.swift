@@ -14,7 +14,7 @@ struct DFPlatformContextTests {
     func defaultContextHasIdiom() {
         let ctx = DFPlatformContext.current
         // idiom must be one of the known values — not an uninitialized int
-        #if canImport(UIKit)
+        #if canImport(UIKit) && !os(watchOS)
         let knownIdioms: [UIUserInterfaceIdiom] = [.phone, .pad, .mac, .vision, .unspecified]
         #expect(knownIdioms.contains(ctx.idiom))
         #else
@@ -27,7 +27,7 @@ struct DFPlatformContextTests {
     @MainActor
     func liquidGlassAvailability() {
         let ctx = DFPlatformContext.current
-        if #available(iOS 26, macOS 26, *) {
+        if #available(iOS 26, macOS 26, watchOS 26, *) {
             #expect(ctx.isLiquidGlassAvailable == true)
         } else {
             #expect(ctx.isLiquidGlassAvailable == false)

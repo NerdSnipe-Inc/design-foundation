@@ -110,7 +110,7 @@ struct DFPlatformContextToolbarEdgeTests {
 
     @Test("an explicit edge is reported")
     func explicitEdge() {
-        #if canImport(UIKit)
+        #if canImport(UIKit) && !os(watchOS)
         let context = DFPlatformContext(
             idiom: .phone,
             horizontalSizeClass: .compact,

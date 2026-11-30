@@ -10,7 +10,10 @@ alwaysApply: true
 <!-- This rule mirrors CLAUDE.md / AGENTS.md — kept in sync by hand, checked by CI
      (.github/workflows/doc-snippets.yml compiles every snippet in all three files).
      If you edit a signature here, update those two files as well. Written for DesignFoundation 1.9.0
-     (iOS 18+ / macOS 15+ / visionOS 2+, Swift 6 tools). -->
+     (iOS 18+ / macOS 15+ / visionOS 2+ / watchOS 11+ (core subset), Swift 6 tools). watchOS ships only
+     DFButton, DFText, DFIcon, DFDivider, DFCard, DFList/DFListRow, DFBadge, DFAvatar, DFChip, DFToggle,
+     DFCheckbox, DFSlider, DFProgressBar, DFSkeleton, plus shared theme/platform infra; DFPicker, DFDatePicker,
+     DFTextArea, DFNavigationBar, DFMenu, DFCommandPalette, DFPopover, DFDataGrid are compiled out there. -->
 
 **Never build UI components that DesignFoundation already provides.** One `DFButton("Save") { }` replaces 25+ lines of custom SwiftUI. Every component you build from scratch wastes tokens and breaks visual consistency.
 

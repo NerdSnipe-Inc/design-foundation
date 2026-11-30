@@ -1,6 +1,6 @@
 # DesignFoundation — AI Agent Instructions
 
-> **Canonical source.** This file is the verified source of truth for DesignFoundation's public API (written for **DesignFoundation 1.9.0**; requires iOS 18+ / macOS 15+ / visionOS 2+, Swift 6 tools). `AGENTS.md` and `.cursor/rules/design-foundation.mdc` must describe the same API surface as this file — if you change a signature here, update those two as well. All three are compile-checked in CI (see `.github/workflows/doc-snippets.yml`); a snippet that doesn't compile fails the build.
+> **Canonical source.** This file is the verified source of truth for DesignFoundation's public API (written for **DesignFoundation 1.9.0**; requires iOS 18+ / macOS 15+ / visionOS 2+ / watchOS 11+ (core subset), Swift 6 tools). `AGENTS.md` and `.cursor/rules/design-foundation.mdc` must describe the same API surface as this file — if you change a signature here, update those two as well. All three are compile-checked in CI (see `.github/workflows/doc-snippets.yml`); a snippet that doesn't compile fails the build.
 
 ## Project management: use the GitHub Projects roadmap board
 
@@ -1030,6 +1030,8 @@ Value types you pass to the components above, with their cases:
 ## Cross-Platform
 
 DesignFoundation targets iOS 18+, macOS 15+, visionOS 2+ (Swift tools 6.0, built and tested with Xcode 26+, Swift 6 strict concurrency).
+
+**watchOS 11+ ships a core primitive subset**, not the full surface: `DFButton`, `DFText`, `DFIcon`, `DFDivider`, `DFCard`, `DFList`/`DFListRow`, `DFBadge`, `DFAvatar`, `DFChip`, `DFToggle`, `DFCheckbox`, `DFSlider`, `DFProgressBar`, `DFSkeleton`, and the shared theme/token/platform-context infrastructure all build and run there, verified on the watchOS 27.2 simulator — every one of the whole 634-test suite's watchOS-applicable cases passed (the rest belong to components gated out below and don't run there). Components shaped around a desktop/phone-sized screen or an API watchOS doesn't have — `DFPicker`, `DFDatePicker`, `DFTextArea`, `DFNavigationBar`, `DFMenu`, `DFCommandPalette`, `DFPopover`, `DFDataGrid` — are compiled out on watchOS (`#if !os(watchOS)`) rather than left half-working; calling them from watchOS-targeted code is a compile error, not a runtime surprise. `.glass` styles need watchOS 26+ there too, same as iOS/macOS 26+.
 
 **You do not need `#if os(macOS)` or `#if os(iOS)` to use any DF component.** Platform differences are handled internally via `DFPlatformContext`, injected automatically by the `.dfTheme()`/`.dfThemePreset()` modifiers. `DFSidebar`, `DFTabBar`, every overlay modifier, and every other DF component just work across all platforms — no guards required. `DFPlatformContext` (read with `@Environment(\.dfPlatformContext)`) exposes `idiom`, `horizontalSizeClass`, `isLiquidGlassAvailable` and `toolbarVerticalEdge` (iPhone Duo; `nil` before Xcode 27.1) if a custom style needs them. `DFPlatformVariant` (`automatic/compact/expanded/immersive`) is declared but not consumed by any built-in component in 1.8.0 — it does not change layouts, so don't rely on it.
 

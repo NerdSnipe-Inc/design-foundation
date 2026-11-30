@@ -261,14 +261,14 @@ public struct DFMinimalTabBarStyle: DFTabBarStyle, Sendable {
 
 // MARK: - Convenience static var for glass
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public extension DFTabBarStyle where Self == DFGlassTabBarStyle {
     static var glass: DFGlassTabBarStyle { DFGlassTabBarStyle() }
 }
 
 // MARK: - Built-in: Glass (iOS/macOS 26+)
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 @MainActor
 public struct DFGlassTabBarStyle: DFTabBarStyle, Sendable {
     nonisolated public init() {}

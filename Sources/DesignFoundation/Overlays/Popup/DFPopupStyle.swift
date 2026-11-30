@@ -81,7 +81,7 @@ public extension DFPopupStyle where Self == DFOutlinedPopupStyle {
 public extension DFPopupStyle where Self == DFTintedPopupStyle {
     static func tinted(_ severity: DFToastSeverity) -> DFTintedPopupStyle { DFTintedPopupStyle(severity: severity) }
 }
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public extension DFPopupStyle where Self == DFGlassPopupStyle {
     static var glass: DFGlassPopupStyle { DFGlassPopupStyle() }
 }
@@ -125,7 +125,7 @@ public struct DFFrostedPopupStyle: DFPopupStyle, Sendable {
 
 /// Liquid Glass tinted faintly with the theme's primary color. When
 /// `theme.materials.preferLiquidGlass` is false it falls back to the frosted appearance.
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public struct DFGlassPopupStyle: DFPopupStyle, Sendable {
     public init() {}
 

@@ -292,7 +292,7 @@ struct DFOTPFieldBuiltinStyleTests {
     #if compiler(>=6.2)
     @Test("glass OTP style instantiates")
     func glassInstantiates() {
-        if #available(iOS 26, macOS 26, *) {
+        if #available(iOS 26, macOS 26, watchOS 26, *) {
             let _ = DFGlassOTPFieldStyle()
         }
     }

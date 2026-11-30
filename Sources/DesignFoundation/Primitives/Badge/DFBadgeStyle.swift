@@ -188,14 +188,14 @@ public struct DFOutlinedBadgeStyle: DFBadgeStyle, Sendable {
 
 // MARK: - Convenience static var for glass
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public extension DFBadgeStyle where Self == DFGlassBadgeStyle {
     static var glass: DFGlassBadgeStyle { DFGlassBadgeStyle() }
 }
 
 // MARK: - Built-in: Glass (iOS/macOS 26+)
 
-@available(iOS 26, macOS 26, *)
+@available(iOS 26, macOS 26, watchOS 26, *)
 public struct DFGlassBadgeStyle: DFBadgeStyle, Sendable {
     public init() {}
 

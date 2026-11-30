@@ -1,3 +1,7 @@
+// Not part of the watchOS core-subset release: .menu (the default style) and .segmented
+// are both unavailable on watchOS, so DFPicker can't even be constructed there.
+#if !os(watchOS)
+
 import SwiftUI
 
 public struct DFPicker<SelectionValue: Hashable & Sendable, Content: View>: View {
@@ -58,3 +62,5 @@ public extension DFPicker where SelectionValue == String, Content == ForEach<[St
         }
     }
 }
+
+#endif

@@ -56,7 +56,7 @@ struct DFButtonEnvironmentTests {
 struct DFGlassButtonStyleTests {
     @Test("glass style is instantiatable")
     func glassStyleInstantiates() {
-        if #available(iOS 26, macOS 26, *) {
+        if #available(iOS 26, macOS 26, watchOS 26, *) {
             let _ = DFGlassButtonStyle()
         }
         // On earlier OS, this test passes trivially — glass is unavailable

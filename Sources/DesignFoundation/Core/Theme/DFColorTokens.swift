@@ -1,5 +1,8 @@
 import SwiftUI
-#if canImport(UIKit)
+#if os(watchOS)
+// watchOS's UIKit subset has no dynamic system colors (no systemBackground, label, etc.) —
+// handled in its own init below with plain, always-dark Color values.
+#elseif canImport(UIKit)
 import UIKit
 #else
 import AppKit
@@ -43,7 +46,51 @@ public struct DFColorTokens: Sendable {
     /// Setting to false locks components to the token values regardless of dark/light mode.
     public var respectsColorScheme: Bool
 
-#if canImport(UIKit)
+#if os(watchOS)
+    // watchOS has no dynamic UIColor system palette and is always dark, so these are plain,
+    // fixed Color values approximating the same roles rather than system-color lookups.
+    public init(
+        primary: Color = Color(red: 0.0, green: 0.478, blue: 1.0),
+        secondary: Color = Color(white: 0.55),
+        accent: Color = Color(red: 0.0, green: 0.478, blue: 1.0),
+        background: Color = .black,
+        surface: Color = Color(white: 0.11),
+        surfaceElevated: Color = Color(white: 0.17),
+        textPrimary: Color = .white,
+        textSecondary: Color = Color(white: 0.7),
+        textDisabled: Color = Color(white: 0.4),
+        border: Color = Color(white: 0.25),
+        interactiveFill: Color = Color(red: 0.0, green: 0.478, blue: 1.0),
+        interactiveHover: Color = Color(red: 0.0, green: 0.478, blue: 1.0).opacity(0.85),
+        interactivePressed: Color = Color(red: 0.0, green: 0.478, blue: 1.0).opacity(0.7),
+        interactiveDisabled: Color = Color(white: 0.3),
+        destructive: Color = .red,
+        success: Color = .green,
+        warning: Color = .orange,
+        info: Color = .blue,
+        respectsColorScheme: Bool = true
+    ) {
+        self.primary = primary
+        self.secondary = secondary
+        self.accent = accent
+        self.background = background
+        self.surface = surface
+        self.surfaceElevated = surfaceElevated
+        self.textPrimary = textPrimary
+        self.textSecondary = textSecondary
+        self.textDisabled = textDisabled
+        self.border = border
+        self.interactiveFill = interactiveFill
+        self.interactiveHover = interactiveHover
+        self.interactivePressed = interactivePressed
+        self.interactiveDisabled = interactiveDisabled
+        self.destructive = destructive
+        self.success = success
+        self.warning = warning
+        self.info = info
+        self.respectsColorScheme = respectsColorScheme
+    }
+#elseif canImport(UIKit)
     public init(
         primary: Color = Color(red: 0.0, green: 0.478, blue: 1.0),
         secondary: Color = Color(white: 0.55),

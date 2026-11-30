@@ -1,3 +1,7 @@
+// The component under test isn't part of the watchOS core-subset release — see the
+// matching Sources file for why.
+#if !os(watchOS)
+
 import Testing
 import SwiftUI
 @testable import DesignFoundation
@@ -157,3 +161,5 @@ struct DFDataGridIntegrationTests {
         #expect(sorted.map(\.name) == ["Ada"])
     }
 }
+
+#endif
