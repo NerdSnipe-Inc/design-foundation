@@ -97,6 +97,7 @@ HARNESS_STUBS = textwrap.dedent(
     @State var val: Double = 0.5
     @State var quantity: Int = 1
     @State var role: DocRole = DocRole(name: "Admin")
+    @State var filter: String = "All"
     @State var showAlert: Bool = false
     @State var showModal: Bool = false
     @State var showSheet: Bool = false

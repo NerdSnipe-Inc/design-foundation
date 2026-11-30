@@ -204,7 +204,7 @@ HomeView().dfTheme(tweaked)
 | `DFOTPField` | Segmented one-time-code field: `.outlined`, `.filled`, `.underlined`, `.glass`¹; paste, autofill, `onComplete` |
 | `DFToggle` | `.switch`, `.checkbox`, `.glass`¹ |
 | `DFSlider` | `.standard`, `.labeled`, `.glass`¹ |
-| `DFPicker` | `.menu`, `.segmented`, `.wheel`, `.glass`¹ |
+| `DFPicker` | `.menu`, `.segmented`, `.wheel`, `.glass`¹; also a flat `options: [String]` convenience initializer |
 | `DFDatePicker` | `.compact`, `.graphical`, `.wheel`, `.glass`¹ |
 | `DFCheckbox` | `.default` |
 | `DFQuantityStepper` | `.bordered`, `.compact` |

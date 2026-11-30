@@ -400,6 +400,8 @@ DFPicker("Select role", selection: $role) {
     }
 }
 
+DFPicker("Filter", selection: $filter, options: ["All", "Active", "Done"]).dfPickerStyle(.segmented)   // flat [String] convenience — no ForEach boilerplate; still the same DFPicker, not a new type
+
 DFDatePicker("Start date", selection: $date)               // also in: ClosedRange<Date>?, displayedComponents:
 
 // DFQuantityStepper — named to avoid colliding with SwiftUI's own `Stepper`. Styles: .bordered

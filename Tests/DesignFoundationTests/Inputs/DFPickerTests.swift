@@ -54,3 +54,19 @@ struct DFPickerBuiltinStyleTests {
         let _ = DFWheelPickerStyle()
     }
 }
+
+@Suite("DFPicker Options Convenience Init")
+struct DFPickerOptionsInitTests {
+    @Test("flat options array builds the generic content form")
+    @MainActor
+    func optionsConvenienceInitializerBuilds() {
+        var selected = "All"
+        let binding = Binding<String>(get: { selected }, set: { selected = $0 })
+        let picker: DFPicker<String, ForEach<[String], String, DFPickerOptionRow>> = DFPicker(
+            "Filter",
+            selection: binding,
+            options: ["All", "Active", "Done"]
+        )
+        _ = picker
+    }
+}

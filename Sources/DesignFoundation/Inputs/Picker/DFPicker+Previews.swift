@@ -37,6 +37,20 @@ private enum Fruit: String, CaseIterable, Hashable {
     .dfPickerStyle(.menu)
 }
 
+private struct DFPickerOptionsInitPreview: View {
+    @State private var filter = "All"
+
+    var body: some View {
+        DFPicker("Filter", selection: $filter, options: ["All", "Active", "Done"])
+            .padding()
+            .dfPickerStyle(.segmented)
+    }
+}
+
+#Preview("Segmented Style — Options Init") {
+    DFPickerOptionsInitPreview()
+}
+
 #if os(iOS) || os(watchOS)
 #Preview("Wheel Style") {
     DFPicker("Fruit", selection: .constant(Fruit.apple)) {

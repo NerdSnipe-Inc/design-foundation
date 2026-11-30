@@ -172,6 +172,7 @@ DFToggle("Enable", isOn: $flag)
 DFSlider("Volume", value: $val, in: 0...1)          // also step:
 DFCheckbox(isChecked: $agreed, label: "Agree")       // label: is a keyword arg
 DFPicker("Role", selection: $role) { ForEach(roles) { Text($0.name).tag($0) } }  // content:, not options:
+DFPicker("Filter", selection: $filter, options: ["All", "Active", "Done"]).dfPickerStyle(.segmented)   // flat [String] convenience — still DFPicker, not a new type
 DFDatePicker("Date", selection: $date)              // also in: ClosedRange<Date>?, displayedComponents:
 DFQuantityStepper(value: $quantity, range: 0...10)   // styles: .bordered(default)/.compact; not "DFStepper"
 ```
