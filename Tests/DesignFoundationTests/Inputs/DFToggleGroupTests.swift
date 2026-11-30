@@ -54,3 +54,38 @@ struct DFToggleGroupTests {
         _ = group.body
     }
 }
+
+@Suite("DFFlowLayoutMath")
+struct DFFlowLayoutMathTests {
+    @Test("empty widths produce no rows")
+    func emptyWidths() {
+        #expect(DFFlowLayoutMath.rowBreaks(widths: [], maxWidth: 100, spacing: 8) == [])
+    }
+
+    @Test("a single item is its own row")
+    func singleItem() {
+        #expect(DFFlowLayoutMath.rowBreaks(widths: [50], maxWidth: 100, spacing: 8) == [0..<1])
+    }
+
+    @Test("two items that exactly fit share a row")
+    func exactFitSharesRow() {
+        // 40 + 8 (spacing) + 52 == 100 == maxWidth
+        #expect(DFFlowLayoutMath.rowBreaks(widths: [40, 52], maxWidth: 100, spacing: 8) == [0..<2])
+    }
+
+    @Test("one unit over maxWidth wraps to a new row")
+    func overflowByOneWraps() {
+        // 40 + 8 (spacing) + 53 == 101 > 100
+        #expect(DFFlowLayoutMath.rowBreaks(widths: [40, 53], maxWidth: 100, spacing: 8) == [0..<1, 1..<2])
+    }
+
+    @Test("an item wider than maxWidth still gets its own row, never dropped")
+    func oversizedItemGetsOwnRow() {
+        #expect(DFFlowLayoutMath.rowBreaks(widths: [150, 10], maxWidth: 100, spacing: 8) == [0..<1, 1..<2])
+    }
+
+    @Test("four items wrap into two rows of two")
+    func multipleRows() {
+        #expect(DFFlowLayoutMath.rowBreaks(widths: [30, 30, 30, 30], maxWidth: 70, spacing: 8) == [0..<2, 2..<4])
+    }
+}

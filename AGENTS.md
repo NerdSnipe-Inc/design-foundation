@@ -234,7 +234,7 @@ Built-in validators (all conform to `DFFieldValidator`): `DFRequiredValidator(me
 DFToggle("Enable notifications", isOn: $enabled)
 DFSlider("Volume", value: $volume, in: 0...1)             // label is positional, not `label:`; also step:
 DFCheckbox(isChecked: $agreed, label: "I agree to terms") // label is a keyword arg, not positional
-DFPicker("Select role", selection: $role) {               // @ViewBuilder content, no `options:` array
+DFPicker("Select role", selection: $role) {               // custom rows: content closure; flat [String]: options:
     ForEach(roles) { role in Text(role.name).tag(role) }
 }
 DFPicker("Filter", selection: $filter, options: ["All", "Active", "Done"]).dfPickerStyle(.segmented)   // flat [String] convenience — no ForEach boilerplate; still the same DFPicker, not a new type

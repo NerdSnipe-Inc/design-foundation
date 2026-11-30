@@ -393,7 +393,7 @@ DFToggle("Enable notifications", isOn: $enabled)
 DFSlider("Volume", value: $volume, in: 0...1)              // also step: Double?
 DFCheckbox(isChecked: $agreed, label: "I agree to terms")   // label is a keyword arg, not positional
 
-// DFPicker takes a @ViewBuilder content closure, not an `options:` array
+// DFPicker: custom rows use the @ViewBuilder content closure, a flat [String] uses options:
 DFPicker("Select role", selection: $role) {
     ForEach(roles) { role in
         Text(role.name).tag(role)

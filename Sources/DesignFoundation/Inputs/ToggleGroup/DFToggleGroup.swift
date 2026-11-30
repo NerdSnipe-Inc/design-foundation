@@ -44,57 +44,83 @@ public struct DFToggleGroup: View {
                     DFChip(.selectable(option.label), isSelected: selection.wrappedValue.contains(option.id))
                 }
                 .buttonStyle(.plain)
+                // Explicit label replaces the default auto-combination, which would otherwise
+                // append the chip's own accessibility label after the Button's — same reasoning
+                // as DFRadioPickerView's identical pair of modifiers.
+                .accessibilityLabel(option.label)
+                .accessibilityAddTraits(selection.wrappedValue.contains(option.id) ? [.isSelected] : [])
             }
         }
     }
 }
 
+/// Pure row-breaking math shared by both `Layout` methods below, so the measure pass
+/// (`sizeThatFits`) and the place pass (`placeSubviews`) can never disagree about where a row
+/// wraps — they call this exact function with the exact same inputs instead of each
+/// re-deriving the break points with their own float accumulation.
+enum DFFlowLayoutMath {
+    /// Groups `widths` into contiguous row ranges that each fit within `maxWidth` once `spacing`
+    /// is added between items. A single item wider than `maxWidth` still gets its own row —
+    /// it is never dropped.
+    static func rowBreaks(widths: [CGFloat], maxWidth: CGFloat, spacing: CGFloat) -> [Range<Int>] {
+        guard !widths.isEmpty else { return [] }
+        var rows: [Range<Int>] = []
+        var rowStart = 0
+        var rowWidth = widths[0]
+        for i in 1..<widths.count {
+            let candidate = rowWidth + spacing + widths[i]
+            if candidate > maxWidth {
+                rows.append(rowStart..<i)
+                rowStart = i
+                rowWidth = widths[i]
+            } else {
+                rowWidth = candidate
+            }
+        }
+        rows.append(rowStart..<widths.count)
+        return rows
+    }
+}
+
 /// Wraps chips onto multiple rows instead of scrolling off-screen, so every filter option stays
-/// visible. Modeled on `DFCappedWidth` in `DFPopupSupport.swift`.
+/// visible. Both methods measure every subview once up front and feed the identical array into
+/// `DFFlowLayoutMath.rowBreaks`, so they always agree on where a row wraps.
 private struct DFToggleGroupFlowLayout: Layout {
     let spacing: CGFloat
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         guard !subviews.isEmpty else { return .zero }
+        let sizes = subviews.map { $0.sizeThatFits(.unspecified) }
         let maxWidth = proposal.width ?? .infinity
-        var rowWidth: CGFloat = 0
+        let rows = DFFlowLayoutMath.rowBreaks(widths: sizes.map(\.width), maxWidth: maxWidth, spacing: spacing)
+
         var totalWidth: CGFloat = 0
         var totalHeight: CGFloat = 0
-        var rowHeight: CGFloat = 0
-
-        for subview in subviews {
-            let size = subview.sizeThatFits(.unspecified)
-            if rowWidth > 0, rowWidth + spacing + size.width > maxWidth {
-                totalHeight += rowHeight + spacing
-                totalWidth = max(totalWidth, rowWidth)
-                rowWidth = 0
-                rowHeight = 0
-            }
-            rowWidth += (rowWidth > 0 ? spacing : 0) + size.width
-            rowHeight = max(rowHeight, size.height)
+        for (rowIndex, row) in rows.enumerated() {
+            let rowSizes = sizes[row]
+            let rowWidth = rowSizes.map(\.width).reduce(0, +) + CGFloat(row.count - 1) * spacing
+            let rowHeight = rowSizes.map(\.height).max() ?? 0
+            totalWidth = max(totalWidth, rowWidth)
+            totalHeight += rowHeight + (rowIndex > 0 ? spacing : 0)
         }
-        totalHeight += rowHeight
-        totalWidth = max(totalWidth, rowWidth)
         return CGSize(width: totalWidth, height: totalHeight)
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         guard !subviews.isEmpty else { return }
-        let maxWidth = bounds.width
-        var x: CGFloat = bounds.minX
-        var y: CGFloat = bounds.minY
-        var rowHeight: CGFloat = 0
+        let sizes = subviews.map { $0.sizeThatFits(.unspecified) }
+        let maxWidth = proposal.width ?? bounds.width
+        let rows = DFFlowLayoutMath.rowBreaks(widths: sizes.map(\.width), maxWidth: maxWidth, spacing: spacing)
 
-        for subview in subviews {
-            let size = subview.sizeThatFits(.unspecified)
-            if x > bounds.minX, x - bounds.minX + size.width > maxWidth {
-                x = bounds.minX
-                y += rowHeight + spacing
-                rowHeight = 0
+        var y = bounds.minY
+        for row in rows {
+            var x = bounds.minX
+            let rowHeight = sizes[row].map(\.height).max() ?? 0
+            for i in row {
+                subviews[i].place(at: CGPoint(x: x, y: y), anchor: .topLeading, proposal: ProposedViewSize(sizes[i]))
+                x += sizes[i].width + spacing
             }
-            subview.place(at: CGPoint(x: x, y: y), anchor: .topLeading, proposal: ProposedViewSize(size))
-            x += size.width + spacing
-            rowHeight = max(rowHeight, size.height)
+            y += rowHeight + spacing
         }
     }
 }
